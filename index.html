@@ -7,63 +7,295 @@
   <style>
     body {
       font-family: Georgia, 'Times New Roman', serif;
-      background: linear-gradient(to bottom, #fff5f8, #ffe4e1);
-      color: #4a2f2f;
+      background: radial-gradient(circle at top, rgba(255, 192, 203, 0.95), transparent 45%),
+                  linear-gradient(180deg, #ffced6 0%, #ff5b7a 100%);
+      color: #3d1720;
       margin: 0;
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 2rem;
+      overflow: hidden;
+    }
+    .heart {
+      position: absolute;
+      width: 2.5rem;
+      height: 2.5rem;
+      background: radial-gradient(circle at 30% 30%, #fff, #ff8aa4);
+      transform: rotate(-45deg);
+      border-radius: 50% 50% 0 50%;
+      animation: floatHeart 8s infinite ease-in-out;
+      opacity: 0.85;
+      filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.8));
+    }
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 2.5rem;
+      height: 2.5rem;
+      background: radial-gradient(circle at 30% 30%, #fff, #ff8aa4);
+      border-radius: 50%;
+    }
+    .heart::before {
+      top: -1.2rem;
+      left: 0;
+    }
+    .heart::after {
+      top: 0;
+      left: 1.2rem;
+    }
+    .heart:nth-child(1) { top: 15%; left: 10%; animation-delay: 0s; }
+    .heart:nth-child(2) { top: 30%; left: 80%; width: 2rem; height: 2rem; animation-delay: 2s; }
+    .heart:nth-child(3) { top: 65%; left: 25%; width: 1.8rem; height: 1.8rem; animation-delay: 1.5s; }
+    .heart:nth-child(4) { top: 55%; left: 70%; width: 2.2rem; height: 2.2rem; animation-delay: 3s; }
+    .heart:nth-child(5) { top: 85%; left: 40%; width: 2.8rem; height: 2.8rem; animation-delay: 4s; }
+    @keyframes floatHeart {
+      0%, 100% { transform: translateY(0) rotate(-45deg); }
+      50% { transform: translateY(-18px) rotate(-45deg); }
+    }
+    .fireworks {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .firework {
+      position: absolute;
+      width: 0;
+      height: 0;
+      animation: launch 3.5s ease-out infinite;
+    }
+    .firework::before,
+    .firework::after {
+      content: '';
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      box-shadow: 0 0 15px rgba(255,255,255,0.9);
+      opacity: 0;
+    }
+    .firework::before {
+      animation: burst 3.5s ease-out infinite;
+    }
+    .firework::after {
+      animation: burst 3.5s ease-out infinite;
+      animation-delay: 0.15s;
+    }
+    .firework:nth-child(1) { left: 15%; top: 80%; animation-delay: 0s; }
+    .firework:nth-child(2) { left: 45%; top: 85%; animation-delay: 0.8s; }
+    .firework:nth-child(3) { left: 75%; top: 75%; animation-delay: 1.6s; }
+    .firework:nth-child(4) { left: 60%; top: 90%; animation-delay: 2.2s; }
+    @keyframes launch {
+      0% { transform: translateY(0) scale(0.6); }
+      45% { transform: translateY(-30vh) scale(1); }
+      55% { transform: translateY(-30vh) scale(1); }
+      100% { transform: translateY(-30vh) scale(1); }
+    }
+    @keyframes burst {
+      0%, 35% { opacity: 0; transform: scale(0); }
+      40% { opacity: 1; transform: scale(1); }
+      60% { opacity: 1; transform: scale(1.5); }
+      100% { opacity: 0; transform: scale(2.5); }
     }
     .container {
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid #f3c7d0;
-      border-radius: 20px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
-      max-width: 720px;
-      padding: 2.5rem;
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      max-width: 1120px;
+      padding: 1rem 2rem;
+      z-index: 1;
+    }
+    .poem-panel,
+    .gallery {
+      border-radius: 28px;
+      backdrop-filter: blur(12px);
+    }
+    .poem-panel {
+      flex: 1 1 42rem;
+      min-width: 280px;
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+      text-align: left;
+    }
+    .gallery {
+      flex: 0 0 320px;
+      display: grid;
+      gap: 1rem;
+      align-self: start;
+    }
+    .frame-card {
+      position: relative;
+      padding: 1rem;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+    .frame-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+      pointer-events: none;
+    }
+    .photo {
+      display: grid;
+      place-items: center;
+      height: 180px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255,148,170,0.9), rgba(255,255,255,0.25));
+      color: #fff;
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.18);
+    }
+    .photo span {
+      display: inline-block;
+      transform: translateY(-4px);
+    }
+    .frame-title {
+      margin: 0;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      color: #fff;
       text-align: center;
+    }
+    .floating-flowers {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      opacity: 0.95;
+      animation: bloom 4s ease-in-out infinite alternate;
+    }
+    .flower {
+      font-size: 2rem;
+      transform: translateY(0);
+    }
+    .flower:nth-child(1) { animation-delay: 0s; }
+    .flower:nth-child(2) { animation-delay: 0.8s; }
+    .flower:nth-child(3) { animation-delay: 1.6s; }
+    @keyframes bloom {
+      to { transform: translateY(-8px) scale(1.05); }
     }
     h1 {
       margin-top: 0;
-      color: #b23a48;
-      font-size: 2.5rem;
+      color: #6e1020;
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: 0.05em;
+      text-shadow: 0 2px 15px rgba(255, 255, 255, 0.35);
     }
-    p {
+    .poem {
       line-height: 1.9;
-      margin: 1.5rem 0;
-      font-size: 1.15rem;
+      margin: 1rem 0;
+      font-size: clamp(1rem, 1.2vw, 1.2rem);
+      color: #41131f;
+      white-space: pre-wrap;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.12);
+      animation: fadeInText 1.8s ease-out both;
+    }
+    .poem span {
+      display: inline-block;
+      animation: pulse 6s ease-in-out infinite;
+    }
+    .poem span:nth-child(3n) { animation-delay: 0.5s; }
+    .poem span:nth-child(4n) { animation-delay: 1s; }
+    .poem span:nth-child(5n) { animation-delay: 1.5s; }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
     }
     .signature {
       margin-top: 2rem;
       font-size: 1rem;
-      color: #7d4b57;
+      color: #5a1425;
+      letter-spacing: 0.08em;
+    }
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 50%;
+      box-shadow: 0 0 16px rgba(255, 255, 255, 0.85);
+      animation: twinkle 3s infinite ease-in-out;
+    }
+    .sparkle:nth-child(1) { top: 20%; left: 50%; animation-delay: 0s; }
+    .sparkle:nth-child(2) { top: 40%; left: 15%; animation-delay: 1s; }
+    .sparkle:nth-child(3) { top: 72%; left: 82%; animation-delay: 0.7s; }
+    .sparkle:nth-child(4) { top: 80%; left: 28%; animation-delay: 1.8s; }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.4); }
     }
   </style>
 </head>
 <body>
+  <div class="heart"></div>
+  <div class="heart"></div>
+  <div class="heart"></div>
+  <div class="heart"></div>
+  <div class="heart"></div>
+  <div class="sparkle"></div>
+  <div class="sparkle"></div>
+  <div class="sparkle"></div>
+  <div class="sparkle"></div>
+  <div class="fireworks">
+    <div class="firework"></div>
+    <div class="firework"></div>
+    <div class="firework"></div>
+    <div class="firework"></div>
+  </div>
   <div class="container">
-    <h1>Alla mia mamma</h1>
-    <p>
-      Nel cuore del mattino risplendi come un'alba,
-      ogni gesto tuo è un canto che il tempo non consola.
-      Sei mano che orienta, sei voce calda e dolce,
-      porto di serenità, rifugio e luce.
-    </p>
-    <p>
-      Nei passi dei giorni ritrovo la tua cura,
-      lo sguardo che rassicura quando il mondo oscura.
-      Nel tuo abbraccio cresco, nel tuo sorriso fiorisco,
-      sei fiore che non appassisce, sei mistero e sacrificio.
-    </p>
-    <p>
-      Grazie per ogni silenzio che hai colmato di amore,
-      per i sogni che hai tenuto accesi nel tuo cuore.
-      Tu sei la mia poesia, la mia stella e il mio canto,
-      mamma, sei la casa che porto dentro ogni istante.
-    </p>
-    <div class="signature">Con amore, per te.</div>
+    <div class="poem-panel">
+      <div class="floating-flowers">
+        <div class="flower">🌸</div>
+        <div class="flower">🌺</div>
+        <div class="flower">💐</div>
+      </div>
+      <h1>Alla mia mamma</h1>
+      <div class="poem">
+        <span>Nel cuore del mattino risplendi come un'alba,</span>
+        <span>ogni gesto tuo è un canto che il tempo non consola.</span>
+        <span>Sei mano che orienta, sei voce calda e dolce,</span>
+        <span>porto di serenità, rifugio e luce.</span>
+
+        <span>Nei passi dei giorni ritrovo la tua cura,</span>
+        <span>lo sguardo che rassicura quando il mondo oscura.</span>
+        <span>Nel tuo abbraccio cresco, nel tuo sorriso fiorisco,</span>
+        <span>sei fiore che non appassisce, sei mistero e sacrificio.</span>
+
+        <span>Grazie per ogni silenzio che hai colmato di amore,</span>
+        <span>per i sogni che hai tenuto accesi nel tuo cuore.</span>
+        <span>Tu sei la mia poesia, la mia stella e il mio canto,</span>
+        <span>mamma, sei la casa che porto dentro ogni istante.</span>
+      </div>
+      <div class="signature">Con amore, per te.</div>
+    </div>
+    <div class="gallery">
+      <div class="frame-card">
+        <div class="photo"><span>❤️</span></div>
+        <p class="frame-title">Amore che abbraccia ogni giorno</p>
+      </div>
+      <div class="frame-card">
+        <div class="photo"><span>👩‍👧</span></div>
+        <p class="frame-title">Ricordi dolci, risate e cura</p>
+      </div>
+      <div class="frame-card">
+        <div class="photo"><span>🌷</span></div>
+        <p class="frame-title">Fiori di dolcezza e gratitudine</p>
+      </div>
+    </div>
   </div>
 </body>
 </html>
